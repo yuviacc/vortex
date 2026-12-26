@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040918">
+<title>VORTEX · Fluid, Smoke &amp; Wind Tunnel</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="initial-density.png" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5 17.1M3.5 4.5V10H9"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M2 8a2 2 0 0 1 2-2h3.1L9 3.6h6L17 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.7" r="3.8"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="13.4" height="14" rx="2.6"/><path d="M15.4 10 22 6.5v11L15.4 14Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.7" d="M8 5.5v13M16 5.5v13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M8 4v4H4m12-4v4h4M4 16h4v4m12-4h-4v4"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6.3v3.1"/></symbol>
+  <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5m10 0h5M4.9 4.9l3.4 3.4m7.4 7.4 3.4 3.4m0-14.2-3.4 3.4m-7.4 7.4-3.4 3.4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="m8 20-5-5a2 2 0 0 1 0-2.8l9.4-9a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L12 20Zm-1.8-11.1L15 17m-4 3h10"/></symbol>
+  <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+  <symbol id="i-ink" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14.2a7 7 0 0 0 14 0C19 10 15 7 12 2Z"/><path d="M8.5 14a4 4 0 0 0 2 3.5"/></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9.5h19m-19 5h19M12 4v5.5m0 5V20m-5-10.5v5m10-5v5"/></symbol>
+  <symbol id="i-vortex" viewBox="0 0 24 24"><path d="M21.5 12c0-6-5-10-10-10C6 2 2 6 2 12s5 10 10 10 8-4 8-8-3-8-8-8c-3 0-6 3-6 6 0 4 3 6 6 6 2 0 4-1.5 4-4s-2-4-4-4c-3 0-3 4 0 4"/></symbol>
+  <symbol id="i-drain" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="10" ry="4"/><path d="M4 13c3 4 13 4 16 0M8 19c2 2 6 2 8 0"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-31 12 12)"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 9h9a3 3 0 1 0-3-3M2 13h17a2.5 2.5 0 1 0-2.5-2.5M5 17h8a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-pan" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4m13 5h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M8 6c-3.4.8-6 3.1-6 6 0 3.6 4.5 6.5 10 6.5S22 15.6 22 12c0-3.2-3.2-5.8-7.5-6.3M17 2.5l-3.5 3L16.6 9"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3L21 21M5 8q-2 2-3 4 7 10 15 6M9 5q7-2 13 7l-3 4M10 10a3 3 0 0 0 4 4"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 7h6c4 0 4-4 8-4h6M2 12h7c5 0 4-4 9-4h4M2 17h7c4 0 5 4 9 4h4M13 15h9"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20M6 12h2m8 0h2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="m6 6 8 6-8 6ZM18 6v12"/></symbol>
+</defs></svg>
+<main>
+  <canvas id="lab" tabindex="0" aria-label="Interactive fluid. Drag or tap to add dye. Use arrow keys to move the brush and Enter to stir."></canvas>
+  <canvas id="objects" aria-hidden="true"></canvas>
+  <canvas id="markers" class="fluid-only" aria-hidden="true"></canvas>
+  <canvas id="smoke" hidden tabindex="0" aria-label="3D smoke. Drag to orbit, right drag to pan and scroll to zoom. Press 1 to draw, 2 for orbit, 3 for pan or 0 to reset the camera."></canvas>
+  <div id="cursor" hidden></div>
+  <aside id="panel" class="glass" aria-label="Simulation controls">
+    <header>
+      <img width="34" height="34" src="icon.svg" alt="">
+      <h1>VORTEX</h1>
+      <button class="icon" id="reset" title="Reset simulation and settings (R)" aria-label="Reset simulation and settings"><svg><use href="#i-reset"/></svg></button>
+      <button id="collapse" class="icon" aria-controls="settings" aria-expanded="true" title="Hide controls (H)" aria-label="Hide controls">
+        <svg><use href="#i-panel"/></svg>
+      </button>
+    </header>
+    <div id="settings">
+      <section class="medium">
+        <div class="seg" id="medium" role="group" aria-label="Simulation">
+          <button data-id="fluid" aria-pressed="true"><svg><use href="#i-ink"/></svg>Fluid</button>
+          <button data-id="smoke" aria-pressed="false"><svg><use href="#i-cloud"/></svg>3D smoke</button>
+          <button data-id="wind" title="Wind tunnel" aria-pressed="false"><svg><use href="#i-wind"/></svg>Tunnel</button>
+        </div>
+        <div id="pigment" aria-label="Ink colour" role="group"></div>
+      </section>
+      <div id="windControls" class="wind-only">
+        <section id="windSpeed">
+          <div class="windHeading"><h2>Wind tunnel</h2><span title="Air flows in the positive X direction">+X <svg><path d="M1 9h15m-5-5 5 5-5 5"/></svg></span></div>
+          <label for="airSpeed" class="windReading"><output id="windNumber">170</output> km/h</label>
+          <input type="range" id="airSpeed" min="0" max="350" step="5" value="170" aria-label="Wind speed">
+          <div class="rangeEnds"><span>0</span><span>350 km/h</span></div>
+        </section>
+        <section>
+          <div class="windHeading">
+            <h2>Test model</h2>
+            <button id="compare" aria-pressed="false" title="Compare two models with the same wind and camera"><svg><use href="#i-split"/></svg>Compare</button>
+          </div>
+          <div class="seg" id="testSide" role="group" aria-label="Model to edit" hidden>
+            <button data-id="0" aria-pressed="true">Edit A</button>
+            <button data-id="1" aria-pressed="false">Edit B</button>
+          </div>
+          <div class="loadModel">
+            <select id="testModel" aria-label="Test model">
+              <option value="track">Track car</option>
+              <option value="gt">Road coupe</option>
+              <option value="foil">Airfoil</option>
+              <option value="ball">Sphere</option>
+              <option value="user" hidden>Imported mesh</option>
+            </select>
+            <button id="loadModel" aria-label="Import 3D model" title="Import OBJ or STL locally"><svg><use href="#i-upload"/></svg>Import</button>
+            <input id="modelFile" type="file" accept=".obj,.stl" hidden>
+          </div>
+          <div id="importInfo" hidden><span></span><button id="orient">Rotate axes</button></div>
+          <div id="finish" role="group" aria-label="Model paint"></div>
+          <div id="wingRow" class="control">
+            <label for="wingAngle">Rear wing</label><input type="range" id="wingAngle" min="-15" max="40" step="1" value="12">
+            <output for="wingAngle">12°</output>
+          </div>
+        </section>
+        <section>
+          <h2>Airflow</h2>
+          <div id="windStyle" class="seg" role="group" aria-label="Airflow display">
+            <button data-id="smoke" aria-pressed="true">Smoke</button>
+            <button data-id="line" aria-pressed="false">Lines</button>
+            <button data-id="dots" aria-pressed="false">Tracers</button>
+          </div>
+          <div id="windPalette" class="seg" role="group" aria-label="Smoke colour">
+            <button data-id="ice" aria-pressed="true"><i></i>Ice</button>
+            <button data-id="prism" aria-pressed="false"><i></i>Prism</button>
+            <button data-id="white" aria-pressed="false"><i></i>White</button>
+          </div>
+          <div class="sliders">
+            <div class="control"><label for="wake">Turbulence</label><input id="wake" type="range" min="0" max="100" value="48"><output for="wake">48%</output></div>
+            <div class="control"><label for="airDensity">Density</label><input id="airDensity" type="range" min="0" max="180" value="95"><output for="airDensity">95%</output></div>
+          </div>
+        </section>
+        <section class="timeline">
+          <div class="windHeading"><h2>Timeline</h2><output id="elapsed">0.0 s</output></div>
+          <div class="shuttle">
+            <button id="earlier" title="Previous frame" aria-label="Previous frame"><svg><use href="#i-frame"/></svg></button>
+            <input id="seek" type="range" min="0" max="30" value="0" step=".001" aria-label="Scrub tunnel time">
+            <button id="later" title="Next frame" aria-label="Next frame"><svg><use href="#i-frame"/></svg></button>
+          </div>
+          <span class="windNote">Visual model · Qualitative airflow</span>
+        </section>
+      </div>
+      <section class="smoke-only">
+        <h2>Smoke source</h2>
+        <div id="source" class="seg" role="group" aria-label="Smoke source">
+          <button data-id="plume" aria-pressed="true" title="Continuous curling column">Plume</button>
+          <button data-id="twin" aria-pressed="false" title="Two intersecting streams">Twin jets</button>
+          <button data-id="rings" aria-pressed="false" title="Rising vortex rings">Rings</button>
+        </div>
+        <div class="sliders" id="smokeSettings"></div>
+      </section>
+      <section>
+        <h2>Flow</h2>
+        <div id="flow" class="sliders"></div>
+      </section>
+      <section>
+        <div class="heading"><h2>Forces</h2>
+          <button id="tune" class="fluid-only" aria-controls="solver" aria-expanded="false"><svg><use href="#i-tune"/></svg>Solver</button>
+        </div>
+        <div id="forces" class="sliders"></div>
+        <div id="solver" class="sliders fluid-only" hidden></div>
+      </section>
+      <section class="view fluid-only">
+        <h2>View</h2>
+        <div class="seg" id="mode" role="group" aria-label="Visualization">
+          <button data-id="dye" aria-pressed="true">Dye</button>
+          <button data-id="vorticity" aria-pressed="false">Vorticity</button>
+        </div>
+        <div class="seg colors" id="color" role="group" aria-label="Palette">
+          <button data-id="blue" aria-pressed="true"><i></i>Ink</button>
+          <button data-id="spectrum" aria-pressed="false"><i></i>Spectrum</button>
+          <button data-id="mono" aria-pressed="false"><i></i>Mono</button>
+        </div>
+      </section>
+      <div class="actions">
+        <button id="auto" role="switch" aria-checked="true" title="Continuously stir the fluid (A)">Auto flow<span class="switch"></span></button>
+        <button id="burst" title="Inject a burst of dye (B)"><svg><use href="#i-burst"/></svg>Burst</button>
+        <button id="camera" aria-pressed="false" title="Stir with camera motion on this device"><svg><use href="#i-video"/></svg><span>Webcam</span></button>
+        <button id="clear" title="Clear fluid and turn off auto flow (C)"><svg><use href="#i-clear"/></svg>Clear</button>
+      </div>
+    </div>
+  </aside>
+  <div id="toolbar" class="glass" role="group" aria-label="Playback and capture">
+    <div id="fpsBox"><span class="lamp"></span><span id="fps">Live</span></div>
+    <b></b>
+    <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+    <button id="pause" class="icon" aria-label="Pause" title="Pause (Space)"><svg><use href="#i-pause"/></svg></button>
+    <button id="record" class="icon" title="Record the simulation" aria-label="Record"><svg><use href="#i-record"/></svg><span hidden></span></button>
+    <button id="save" class="icon" aria-label="Save frame" title="Save clean PNG without tool markers (S)"><svg><use href="#i-camera"/></svg></button>
+    <button id="fullscreen" class="icon" aria-label="Full screen" title="Full screen (F)"><svg><use href="#i-full"/></svg></button>
+  </div>
+  <div class="smoke-only" id="compass" role="group" aria-label="Camera orientation">
+    <div id="axes" aria-label="Select an axis to align the camera"></div>
+    <div class="glass" id="views">
+      <button data-view="front" title="Front view">Front</button>
+      <button data-view="right" title="Right side view">Side</button>
+      <button data-view="top" title="Top view">Top</button>
+      <button data-view="iso" title="Angled view">Iso</button>
+    </div>
+  </div>
+  <nav id="tools" class="glass" aria-label="Drawing tools">
+    <button id="duo" class="wind-only" aria-pressed="false" title="Compare two models"><svg><use href="#i-split"/></svg>Split</button>
+    <button data-tool="ink" aria-pressed="true" title="Inject ink (1)"><svg><use href="#i-ink"/></svg><span>Ink</span></button>
+    <button class="fluid-only" data-tool="wall" aria-pressed="false" title="Draw a wall (2)"><svg><use href="#i-wall"/></svg>Wall</button>
+    <button class="fluid-only" data-tool="vortex" aria-pressed="false" title="Place a whirlpool (3)"><svg><use href="#i-vortex"/></svg>Vortex</button>
+    <button class="fluid-only" data-tool="drain" aria-pressed="false" title="Place a drain (4)"><svg><use href="#i-drain"/></svg>Drain</button>
+    <button class="fluid-only" data-tool="erase" aria-pressed="false" title="Erase walls, vortices and drains (5)"><svg><use href="#i-clear"/></svg>Erase</button>
+    <b class="fluid-only"></b>
+    <button class="fluid-only" id="undo" aria-label="Undo object" disabled title="Undo last wall, force or erasure"><svg><use href="#i-undo"/></svg></button>
+    <button class="fluid-only" id="guides" aria-label="Hide markers" title="Hide markers (M) · Always hidden in exports"><svg><use href="#i-eye"/></svg></button>
+    <button class="smoke-only" data-tool="orbit" aria-pressed="false" title="Orbit the camera (2)"><svg><use href="#i-orbit"/></svg>Orbit</button>
+    <button class="smoke-only" data-tool="pan" aria-pressed="false" title="Pan the view (3)"><svg><use href="#i-pan"/></svg>Pan</button>
+    <b class="smoke-only"></b>
+    <button class="smoke-only" id="spin" title="Toggle auto orbit (O)" aria-label="Auto orbit" aria-pressed="false"><svg><use href="#i-spin"/></svg>Spin</button>
+    <button class="smoke-only" id="home" title="Reset view (0) · Keep smoke" aria-label="Reset view"><svg><use href="#i-home"/></svg>Home</button>
+    <b class="smoke-only"></b>
+    <div class="smoke-only" id="zoom">
+      <button id="minus" title="Zoom out (−)" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      <button id="zoomLevel" title="Return to 100% zoom" aria-label="Reset zoom">100%</button>
+      <button id="plus" title="Zoom in (+)" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+    </div>
+  </nav>
+  <div class="glass" id="hint"><svg><use href="#i-mouse"/></svg><span>Drag to stir the fluid</span></div>
+  <div id="message" class="glass" role="status" hidden></div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
