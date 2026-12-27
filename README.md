@@ -1,4 +1,4 @@
-**Live Simulator:** [vortex-simulator.vercel.app](https://vortex-simulator.vercel.app/)
+**Live Simulator:** [vortex-simulator.vercel.app]
 
 ---
 
