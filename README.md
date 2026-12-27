@@ -1,3 +1,7 @@
+**Live Simulator:** [vortex-simulator.vercel.app](https://vercel.app) 
+
+---
+
 # VORTEX · Fluid, smoke and wind tunnel
 
 Serve the contents of `dist/` with a static HTTP server. No packages, API credentials or build step are necessary.
